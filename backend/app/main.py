@@ -11,6 +11,9 @@ import uuid
 import os
 import json
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "..", "data", "images"))
+os.makedirs(IMAGE_DIR, exist_ok=True)
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), '..', '.env'))
 
 from database import init_db, get_db, Patient, Study, Image, Report
@@ -213,7 +216,7 @@ async def predict(
 
     # 画像保存
     image_filename = f"{uuid.uuid4()}.png"
-    image_path = f"../data/images/{image_filename}"
+    image_path = os.path.join(IMAGE_DIR, image_filename)
     with open(image_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 

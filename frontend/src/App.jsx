@@ -207,7 +207,7 @@ const closeViewer = () => {
 
 // WW/WL: 画像をcanvasに描画し、ピクセルごとに線形変換をかける
 useEffect(() => {
-    if (!viewerOpen || viewerImages.length === 0) return
+        if (!viewerOpen || viewerImages.length === 0) return
     const canvas = imgCanvasRef.current
     if (!canvas) return
     let cancelled = false
@@ -237,7 +237,7 @@ useEffect(() => {
         }
         ctx.putImageData(imageData, 0, 0)
     }
-    img.src = viewerImages[viewerIndex]
+    img.src = viewerImages[viewerIndex] + '?canvas=1'
     return () => { cancelled = true }
 }, [viewerOpen, viewerImages, viewerIndex, windowWidth, windowLevel])
 
